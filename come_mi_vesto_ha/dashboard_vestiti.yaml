@@ -28,7 +28,11 @@ views:
             colonna_min: 260
             kiosk: true   # sul tablet apri una volta .../plancia?kiosk
             # ⚠️ COPIA DI vista vestiti (Come mi vesto?): tenere allineate le due picture-elements
-            card:
+            # solo da 768 px in su (tablet): sui telefoni c'è la copia sotto
+            visibility:
+              - condition: screen
+                media_query: "(min-width: 768px)"
+            card: &bimba_plancia
                 type: picture-elements
                 image: /local/vestiti/sfondo.svg?v=2
                 elements:
@@ -173,6 +177,12 @@ views:
                           left: 50%
                           width: 100%
                           pointer-events: none
+          # Telefoni (sotto 768 px): la stessa bimba con la card normale di HA,
+          # senza contenitore né kiosk, che lì non servono.
+          - <<: *bimba_plancia
+            visibility:
+              - condition: screen
+                media_query: "(max-width: 767px)"
       # destra: messaggio (adulti), carte PECS nell'ordine in cui ci si veste,
       # premio, previsioni (adulti, in fondo: se manca spazio scorre solo questa)
       # Regole di visibilità: vedi tabella in packages/pecs_checklist.yaml
