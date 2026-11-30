@@ -1,6 +1,482 @@
 # Nuova dashboard → ⋮ → Modifica → ⋮ → Editor di configurazione testuale → incolla
+# Viste:
+#   - plancia  → (prima scheda) tablet orizzontale: bimba + checklist PECS (richiede
+#                packages/pecs_checklist.yaml, www/vestiti/pecs/ e la risorsa
+#                /local/vestiti/plancia-adatta-card.js, tipo "modulo JavaScript":
+#                Impostazioni → Dashboard → ⋮ → Risorse)
+#   - vestiti  → "Come mi vesto?" (telefono, con testo e previsioni)
+#   - carte    → per l'adulto: quali carte PECS nascondere nella plancia
 title: Come mi vesto?
 views:
+  # Plancia per tablet orizzontale: SOLO immagini, niente testo. È la PRIMA
+  # scheda, quindi si apre di default. Kiosk (senza barre): vedi plancia-adatta-card.js
+  - title: Plancia
+    path: plancia
+    icon: mdi:view-grid
+    type: sections
+    max_columns: 2
+    sections:
+      # sinistra: la bimba vestita
+      - type: grid
+        column_span: 1
+        cards:
+          # Contenitore che rimpicciolisce la bimba perché stia tutta nello
+          # schermo del tablet (www/vestiti/plancia-adatta-card.js, da
+          # registrare come risorsa). colonna_min tiene le 2 colonne anche
+          # su schermi stretti.
+          - type: custom:plancia-adatta-card
+            colonna_min: 260
+            kiosk: true   # sul tablet apri una volta .../plancia?kiosk
+            # ⚠️ COPIA DI vista vestiti (Come mi vesto?): tenere allineate le due picture-elements
+            card:
+                type: picture-elements
+                image: /local/vestiti/sfondo.svg?v=2
+                elements:
+                  - type: conditional
+                    conditions:
+                      - entity: binary_sensor.vestiti_pioggia
+                        state: "off"
+                      - entity: binary_sensor.vestiti_neve
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/meteo_sole.svg
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: binary_sensor.vestiti_pioggia
+                        state: "on"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/meteo_pioggia.svg
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: binary_sensor.vestiti_neve
+                        state: "on"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/meteo_neve.svg
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: image
+                    image: /local/vestiti/base.svg
+                    tap_action:
+                      action: none
+                    style:
+                      top: 50%
+                      left: 50%
+                      width: 100%
+                      pointer-events: none
+                  - type: image
+                    entity: sensor.vestiti_livello
+                    image: /local/vestiti/mite.svg
+                    state_image:
+                      gelo: /local/vestiti/gelo.svg
+                      freddo: /local/vestiti/freddo.svg
+                      fresco: /local/vestiti/fresco.svg
+                      mite: /local/vestiti/mite.svg
+                      caldo: /local/vestiti/caldo.svg
+                    tap_action:
+                      action: none
+                    hold_action:
+                      action: none
+                    style:
+                      top: 50%
+                      left: 50%
+                      width: 100%
+                      pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: binary_sensor.vestiti_pioggia
+                        state: "on"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/stivali.svg
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: binary_sensor.vestiti_sole_forte
+                        state: "on"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/estate.svg
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: binary_sensor.vestiti_pioggia
+                        state: "on"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/ombrello.svg
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: binary_sensor.vestiti_lenzuola
+                        state: "on"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/lenzuola.svg
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: binary_sensor.vestiti_libro
+                        state: "on"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/libro.svg
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+      # destra: messaggio (adulti), carte PECS nell'ordine in cui ci si veste,
+      # premio, previsioni (adulti, in fondo: se manca spazio scorre solo questa)
+      # Regole di visibilità: vedi tabella in packages/pecs_checklist.yaml
+      - type: grid
+        column_span: 1
+        cards:
+          # ⚠️ COPIA DI vista vestiti (Come mi vesto?): tenere allineate le due markdown
+          - type: markdown
+            content: |
+              # {{ state_attr('sensor.vestiti_livello', 'titolo') }}
+              ### Per {{ state_attr('sensor.vestiti_livello', 'giorno') }}: {{ state_attr('sensor.vestiti_livello', 'messaggio') }}
+              🌡️ da {{ state_attr('sensor.vestiti_livello', 't_min') }}° a {{ state_attr('sensor.vestiti_livello', 't_max') }}° · ☔ pioggia {{ state_attr('sensor.vestiti_livello', 'prob_pioggia') }}%
+          - type: picture-entity
+            entity: input_boolean.pecs_calzini
+            image: /local/vestiti/pecs/calzini.svg
+            state_image:
+              "off": /local/vestiti/pecs/calzini.svg
+              "on": /local/vestiti/pecs/calzini_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: input_boolean.pecs_nascondi_calzini
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_scarpe
+            image: /local/vestiti/pecs/scarpe.svg
+            state_image:
+              "off": /local/vestiti/pecs/scarpe.svg
+              "on": /local/vestiti/pecs/scarpe_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: binary_sensor.vestiti_pioggia
+                state: "off"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_scarpe
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_stivali
+            image: /local/vestiti/pecs/stivali.svg
+            state_image:
+              "off": /local/vestiti/pecs/stivali.svg
+              "on": /local/vestiti/pecs/stivali_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: binary_sensor.vestiti_pioggia
+                state: "on"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_stivali
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_cappello_lana
+            image: /local/vestiti/pecs/cappello_lana.svg
+            state_image:
+              "off": /local/vestiti/pecs/cappello_lana.svg
+              "on": /local/vestiti/pecs/cappello_lana_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: sensor.vestiti_livello
+                state:
+                  - gelo
+                  - freddo
+              - condition: state
+                entity: input_boolean.pecs_nascondi_cappello_lana
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_sciarpa
+            image: /local/vestiti/pecs/sciarpa.svg
+            state_image:
+              "off": /local/vestiti/pecs/sciarpa.svg
+              "on": /local/vestiti/pecs/sciarpa_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: sensor.vestiti_livello
+                state:
+                  - gelo
+                  - freddo
+              - condition: state
+                entity: input_boolean.pecs_nascondi_sciarpa
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_guanti
+            image: /local/vestiti/pecs/guanti.svg
+            state_image:
+              "off": /local/vestiti/pecs/guanti.svg
+              "on": /local/vestiti/pecs/guanti_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: sensor.vestiti_livello
+                state: "gelo"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_guanti
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_cappellino_sole
+            image: /local/vestiti/pecs/cappellino_sole.svg
+            state_image:
+              "off": /local/vestiti/pecs/cappellino_sole.svg
+              "on": /local/vestiti/pecs/cappellino_sole_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: binary_sensor.vestiti_sole_forte
+                state: "on"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_cappellino_sole
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_occhiali_sole
+            image: /local/vestiti/pecs/occhiali_sole.svg
+            state_image:
+              "off": /local/vestiti/pecs/occhiali_sole.svg
+              "on": /local/vestiti/pecs/occhiali_sole_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: binary_sensor.vestiti_sole_forte
+                state: "on"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_occhiali_sole
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_ombrello
+            image: /local/vestiti/pecs/ombrello.svg
+            state_image:
+              "off": /local/vestiti/pecs/ombrello.svg
+              "on": /local/vestiti/pecs/ombrello_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: binary_sensor.vestiti_pioggia
+                state: "on"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_ombrello
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_borraccia
+            image: /local/vestiti/pecs/borraccia.svg
+            state_image:
+              "off": /local/vestiti/pecs/borraccia.svg
+              "on": /local/vestiti/pecs/borraccia_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: input_boolean.pecs_nascondi_borraccia
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_lenzuola
+            image: /local/vestiti/pecs/lenzuola.svg
+            state_image:
+              "off": /local/vestiti/pecs/lenzuola.svg
+              "on": /local/vestiti/pecs/lenzuola_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: binary_sensor.vestiti_lenzuola
+                state: "on"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_lenzuola
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_libro
+            image: /local/vestiti/pecs/libro.svg
+            state_image:
+              "off": /local/vestiti/pecs/libro.svg
+              "on": /local/vestiti/pecs/libro_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+            visibility:
+              - condition: state
+                entity: binary_sensor.vestiti_libro
+                state: "on"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_libro
+                state: "off"
+          - type: picture
+            image: /local/vestiti/pecs/premio.svg
+            tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: full
+            visibility:
+              - condition: state
+                entity: binary_sensor.pecs_tutto_fatto
+                state: "on"
+          # ⚠️ COPIA DI vista vestiti (Come mi vesto?): tenere allineate le due weather-forecast
+          - type: weather-forecast
+            entity: weather.forecast_casa
+            forecast_type: hourly
+            show_current: false
+
   - title: Come mi vesto?
     path: vestiti
     icon: mdi:tshirt-crew
@@ -9,13 +485,15 @@ views:
     sections:
       - type: grid
         cards:
+          # ⚠️ COPIA DI vista plancia: tenere allineate le due markdown
           - type: markdown
             content: |
               # {{ state_attr('sensor.vestiti_livello', 'titolo') }}
               ### Per {{ state_attr('sensor.vestiti_livello', 'giorno') }}: {{ state_attr('sensor.vestiti_livello', 'messaggio') }}
               🌡️ da {{ state_attr('sensor.vestiti_livello', 't_min') }}° a {{ state_attr('sensor.vestiti_livello', 't_max') }}° · ☔ pioggia {{ state_attr('sensor.vestiti_livello', 'prob_pioggia') }}%
+          # ⚠️ COPIA DI vista plancia: tenere allineate le due picture-elements
           - type: picture-elements
-            image: /local/vestiti/sfondo.svg
+            image: /local/vestiti/sfondo.svg?v=2
             elements:
               - type: conditional
                 conditions:
@@ -158,7 +636,79 @@ views:
                       left: 50%
                       width: 100%
                       pointer-events: none
+          # ⚠️ COPIA DI vista plancia: tenere allineate le due weather-forecast
           - type: weather-forecast
             entity: weather.forecast_casa
             forecast_type: hourly
             show_current: false
+
+  # Impostazioni per l'adulto: quali carte PECS usare.
+  - title: Carte
+    path: carte
+    icon: mdi:cards-outline
+    type: sections
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          - type: entities
+            title: Carte da nascondere nella plancia
+            state_color: true
+            show_header_toggle: false
+            entities:
+              - input_boolean.pecs_nascondi_calzini
+              - input_boolean.pecs_nascondi_scarpe
+              - input_boolean.pecs_nascondi_stivali
+              - input_boolean.pecs_nascondi_cappello_lana
+              - input_boolean.pecs_nascondi_sciarpa
+              - input_boolean.pecs_nascondi_guanti
+              - input_boolean.pecs_nascondi_cappellino_sole
+              - input_boolean.pecs_nascondi_occhiali_sole
+              - input_boolean.pecs_nascondi_ombrello
+              - input_boolean.pecs_nascondi_borraccia
+              - input_boolean.pecs_nascondi_lenzuola
+              - input_boolean.pecs_nascondi_libro
+          # Giorni in cui compaiono lenzuola e libro (carta PECS, disegno e
+          # messaggio). Si possono accendere anche più giorni.
+          - type: entities
+            title: "🛏️ Lenzuola"
+            state_color: true
+            show_header_toggle: false
+            grid_options:
+              columns: 6
+            entities:
+              - entity: input_boolean.giorni_lenzuola_lun
+                name: Lunedì
+              - entity: input_boolean.giorni_lenzuola_mar
+                name: Martedì
+              - entity: input_boolean.giorni_lenzuola_mer
+                name: Mercoledì
+              - entity: input_boolean.giorni_lenzuola_gio
+                name: Giovedì
+              - entity: input_boolean.giorni_lenzuola_ven
+                name: Venerdì
+              - entity: input_boolean.giorni_lenzuola_sab
+                name: Sabato
+              - entity: input_boolean.giorni_lenzuola_dom
+                name: Domenica
+          - type: entities
+            title: "📚 Libro"
+            state_color: true
+            show_header_toggle: false
+            grid_options:
+              columns: 6
+            entities:
+              - entity: input_boolean.giorni_libro_lun
+                name: Lunedì
+              - entity: input_boolean.giorni_libro_mar
+                name: Martedì
+              - entity: input_boolean.giorni_libro_mer
+                name: Mercoledì
+              - entity: input_boolean.giorni_libro_gio
+                name: Giovedì
+              - entity: input_boolean.giorni_libro_ven
+                name: Venerdì
+              - entity: input_boolean.giorni_libro_sab
+                name: Sabato
+              - entity: input_boolean.giorni_libro_dom
+                name: Domenica

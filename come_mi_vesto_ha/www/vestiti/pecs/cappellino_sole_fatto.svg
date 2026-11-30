@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><defs><filter id="grigio"><feColorMatrix type="saturate" values="0"/></filter></defs><g filter="url(#grigio)" opacity=".6"><rect x="10" y="10" width="380" height="380" rx="40" fill="#FFFDF7" stroke="#90CAF9" stroke-width="10"/>
+<g transform="translate(200,215) scale(1.55) translate(-200,-107)">
+ <ellipse cx="200" cy="124" rx="112" ry="22" fill="#FFD54F"/>
+ <path d="M148,126 C148,60 252,60 252,126 Z" fill="#FFE082"/>
+ <rect x="148" y="108" width="104" height="13" fill="#F06292"/>
+</g></g><circle cx="292" cy="292" r="86" fill="#43A047" stroke="#fff" stroke-width="12"/><path d="M246,295 L280,329 L341,260" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>

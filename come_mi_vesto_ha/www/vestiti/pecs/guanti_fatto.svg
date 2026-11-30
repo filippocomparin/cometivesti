@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><defs><filter id="grigio"><feColorMatrix type="saturate" values="0"/></filter></defs><g filter="url(#grigio)" opacity=".6"><rect x="10" y="10" width="380" height="380" rx="40" fill="#FFFDF7" stroke="#90CAF9" stroke-width="10"/><g transform="translate(130,180)">
+ <ellipse cx="0" cy="0" rx="58" ry="74" fill="#AB47BC"/>
+ <ellipse cx="-58" cy="-10" rx="22" ry="38" fill="#AB47BC" transform="rotate(-25 -58 -10)"/>
+ <rect x="-52" y="56" width="104" height="44" rx="14" fill="#8E24AA"/>
+ <line x1="-30" y1="62" x2="-30" y2="94" stroke="#AB47BC" stroke-width="5"/>
+ <line x1="0" y1="62" x2="0" y2="94" stroke="#AB47BC" stroke-width="5"/>
+ <line x1="30" y1="62" x2="30" y2="94" stroke="#AB47BC" stroke-width="5"/></g><g transform="translate(270,200) scale(-1,1)">
+ <ellipse cx="0" cy="0" rx="58" ry="74" fill="#AB47BC"/>
+ <ellipse cx="-58" cy="-10" rx="22" ry="38" fill="#AB47BC" transform="rotate(-25 -58 -10)"/>
+ <rect x="-52" y="56" width="104" height="44" rx="14" fill="#8E24AA"/>
+ <line x1="-30" y1="62" x2="-30" y2="94" stroke="#AB47BC" stroke-width="5"/>
+ <line x1="0" y1="62" x2="0" y2="94" stroke="#AB47BC" stroke-width="5"/>
+ <line x1="30" y1="62" x2="30" y2="94" stroke="#AB47BC" stroke-width="5"/></g></g><circle cx="292" cy="292" r="86" fill="#43A047" stroke="#fff" stroke-width="12"/><path d="M246,295 L280,329 L341,260" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>

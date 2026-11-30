@@ -1,0 +1,192 @@
+# =====================================================================
+#  PLANCIA PECS - checklist a immagini da spuntare prima di uscire
+#
+#  INSTALLAZIONE (si copia il CONTENUTO di come_mi_vesto_ha, non la cartella)
+#  1. Copia questo file in /config/packages/ (accanto a vestiti_bimba.yaml)
+#  2. Copia la cartella www/vestiti/pecs/ dentro /config/www/vestiti/
+#     → deve esistere /config/www/vestiti/pecs/calzini.svg (25 file .svg)
+#  3. Impostazioni → Sistema → Riavvia → "Controlla configurazione",
+#     poi riavvia Home Assistant (la prima volta serve un riavvio vero:
+#     il package aggiunge input_boolean nuovi)
+#  4. Incolla dashboard_vestiti.yaml nell'editor testuale della dashboard
+#  5. Sul tablet apri  /<indirizzo-dashboard>/plancia
+#
+#  Le carte compaiono in base al meteo calcolato da vestiti_bimba.yaml.
+#  Le stesse regole sono scritte due volte (qui e nella dashboard, perché
+#  le condizioni "visibility" delle card non accettano template):
+#
+#    carta                      | quando compare
+#    ---------------------------+---------------------------------------
+#    calzini, borraccia         | sempre
+#    scarpe                     | binary_sensor.vestiti_pioggia = off
+#    stivali, ombrello          | binary_sensor.vestiti_pioggia = on
+#    cappello_lana, sciarpa     | sensor.vestiti_livello in [gelo, freddo]
+#    guanti                     | sensor.vestiti_livello = gelo
+#    cappellino_sole, occhiali  | binary_sensor.vestiti_sole_forte = on
+#    lenzuola                   | binary_sensor.vestiti_lenzuola = on
+#    libro                      | binary_sensor.vestiti_libro = on
+#    (i giorni di lenzuola e libro si scelgono dalla vista "Carte":
+#     input_boolean.giorni_<lenzuola|libro>_<lun…dom> in vestiti_bimba.yaml)
+#
+#  In più ogni carta compare solo se il suo "nascondi" è spento:
+#  input_boolean.pecs_nascondi_<carta> (si cambia dalla vista "Carte").
+#
+#  ⚠️ Se cambi questa tabella aggiorna ANCHE le "visibility" della vista
+#     Plancia in dashboard_vestiti.yaml.
+# =====================================================================
+
+# Una carta = un interruttore: off = da fare, on = fatto.
+# Nessun "initial": così lo stato sopravvive ai riavvii di HA.
+input_boolean:
+  pecs_calzini:
+    name: PECS calzini
+    icon: mdi:sock
+  pecs_scarpe:
+    name: PECS scarpe
+    icon: mdi:shoe-sneaker
+  pecs_stivali:
+    name: PECS stivali
+    icon: mdi:weather-pouring
+  pecs_cappello_lana:
+    name: PECS cappello di lana
+    icon: mdi:hat-fedora
+  pecs_sciarpa:
+    name: PECS sciarpa
+    icon: mdi:snowflake
+  pecs_guanti:
+    name: PECS guanti
+    icon: mdi:hand-back-right
+  pecs_cappellino_sole:
+    name: PECS cappellino da sole
+    icon: mdi:white-balance-sunny
+  pecs_occhiali_sole:
+    name: PECS occhiali da sole
+    icon: mdi:sunglasses
+  pecs_ombrello:
+    name: PECS ombrello
+    icon: mdi:umbrella
+  pecs_borraccia:
+    name: PECS borraccia
+    icon: mdi:bottle-soda-classic
+  pecs_lenzuola:
+    name: PECS lenzuola
+    icon: mdi:bed
+  pecs_libro:
+    name: PECS libro
+    icon: mdi:book-open-variant
+
+  # Carte che l'adulto non vuole usare: on = carta nascosta (vista "Carte").
+  # Logica al negativo: un input_boolean nuovo parte da off = carta visibile.
+  # L'azzeramento serale NON li tocca.
+  pecs_nascondi_calzini:
+    name: Nascondi carta calzini
+    icon: mdi:eye-off
+  pecs_nascondi_scarpe:
+    name: Nascondi carta scarpe
+    icon: mdi:eye-off
+  pecs_nascondi_stivali:
+    name: Nascondi carta stivali
+    icon: mdi:eye-off
+  pecs_nascondi_cappello_lana:
+    name: Nascondi carta cappello di lana
+    icon: mdi:eye-off
+  pecs_nascondi_sciarpa:
+    name: Nascondi carta sciarpa
+    icon: mdi:eye-off
+  pecs_nascondi_guanti:
+    name: Nascondi carta guanti
+    icon: mdi:eye-off
+  pecs_nascondi_cappellino_sole:
+    name: Nascondi carta cappellino da sole
+    icon: mdi:eye-off
+  pecs_nascondi_occhiali_sole:
+    name: Nascondi carta occhiali da sole
+    icon: mdi:eye-off
+  pecs_nascondi_ombrello:
+    name: Nascondi carta ombrello
+    icon: mdi:eye-off
+  pecs_nascondi_borraccia:
+    name: Nascondi carta borraccia
+    icon: mdi:eye-off
+  pecs_nascondi_lenzuola:
+    name: Nascondi carta lenzuola
+    icon: mdi:eye-off
+  pecs_nascondi_libro:
+    name: Nascondi carta libro
+    icon: mdi:eye-off
+
+template:
+  - binary_sensor:
+      # on quando TUTTE le carte visibili oggi sono fatte (almeno una).
+      # Visibili = regole meteo della tabella in testa al file, meno le nascoste.
+      - name: PECS tutto fatto
+        unique_id: pecs_tutto_fatto
+        icon: mdi:star
+        state: >-
+          {%- set liv = states('sensor.vestiti_livello') -%}
+          {%- set piove = is_state('binary_sensor.vestiti_pioggia', 'on') -%}
+          {%- set sole = is_state('binary_sensor.vestiti_sole_forte', 'on') -%}
+          {%- set meteo = ['calzini']
+              + (['stivali'] if piove else ['scarpe'])
+              + (['cappello_lana', 'sciarpa'] if liv in ['gelo', 'freddo'] else [])
+              + (['guanti'] if liv == 'gelo' else [])
+              + (['cappellino_sole', 'occhiali_sole'] if sole else [])
+              + (['ombrello'] if piove else [])
+              + ['borraccia']
+              + (['lenzuola'] if is_state('binary_sensor.vestiti_lenzuola', 'on') else [])
+              + (['libro'] if is_state('binary_sensor.vestiti_libro', 'on') else []) -%}
+          {%- set ns = namespace(carte=[]) -%}
+          {%- for c in meteo if not is_state('input_boolean.pecs_nascondi_' ~ c, 'on') -%}
+            {%- set ns.carte = ns.carte + [c] -%}
+          {%- endfor -%}
+          {%- set ns2 = namespace(tutte=true) -%}
+          {%- for c in ns.carte -%}
+            {%- if not is_state('input_boolean.pecs_' ~ c, 'on') -%}{%- set ns2.tutte = false -%}{%- endif -%}
+          {%- endfor -%}
+          {{ ns2.tutte and ns.carte | count > 0 }}
+        attributes:
+          carte_visibili: >-
+            {%- set liv = states('sensor.vestiti_livello') -%}
+            {%- set piove = is_state('binary_sensor.vestiti_pioggia', 'on') -%}
+            {%- set sole = is_state('binary_sensor.vestiti_sole_forte', 'on') -%}
+            {%- set meteo = ['calzini']
+                + (['stivali'] if piove else ['scarpe'])
+                + (['cappello_lana', 'sciarpa'] if liv in ['gelo', 'freddo'] else [])
+                + (['guanti'] if liv == 'gelo' else [])
+                + (['cappellino_sole', 'occhiali_sole'] if sole else [])
+                + (['ombrello'] if piove else [])
+                + ['borraccia']
+                + (['lenzuola'] if is_state('binary_sensor.vestiti_lenzuola', 'on') else [])
+                + (['libro'] if is_state('binary_sensor.vestiti_libro', 'on') else []) -%}
+            {%- set ns = namespace(carte=[]) -%}
+            {%- for c in meteo if not is_state('input_boolean.pecs_nascondi_' ~ c, 'on') -%}
+              {%- set ns.carte = ns.carte + [c] -%}
+            {%- endfor -%}
+            {{ ns.carte }}
+
+automation:
+  - id: pecs_azzera_sera
+    alias: PECS - azzera le carte la sera
+    description: >-
+      Alle 18:00 la dashboard passa al giorno dopo: tutte le carte tornano "da fare".
+    # ⚠️ Tieni questo orario uguale a "ora_fine" in vestiti_bimba.yaml
+    triggers:
+      - trigger: time
+        at: "18:00:00"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id:
+            - input_boolean.pecs_calzini
+            - input_boolean.pecs_scarpe
+            - input_boolean.pecs_stivali
+            - input_boolean.pecs_cappello_lana
+            - input_boolean.pecs_sciarpa
+            - input_boolean.pecs_guanti
+            - input_boolean.pecs_cappellino_sole
+            - input_boolean.pecs_occhiali_sole
+            - input_boolean.pecs_ombrello
+            - input_boolean.pecs_borraccia
+            - input_boolean.pecs_lenzuola
+            - input_boolean.pecs_libro
+    mode: single

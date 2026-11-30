@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><defs><filter id="grigio"><feColorMatrix type="saturate" values="0"/></filter></defs><g filter="url(#grigio)" opacity=".6"><rect x="10" y="10" width="380" height="380" rx="40" fill="#FFFDF7" stroke="#90CAF9" stroke-width="10"/>
+<rect x="84" y="286" width="232" height="66" rx="16" fill="#B3E5FC"/>
+<rect x="84" y="286" width="232" height="16" rx="8" fill="#81D4FA"/>
+<rect x="96" y="216" width="208" height="66" rx="16" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="5"/>
+<path d="M112,250 H288" stroke="#F8BBD0" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 18"/>
+<rect x="108" y="146" width="184" height="66" rx="16" fill="#F8BBD0"/>
+<rect x="108" y="146" width="184" height="16" rx="8" fill="#F48FB1"/>
+<path d="M136,64 Q200,48 264,64 Q284,96 264,128 Q200,144 136,128 Q116,96 136,64 Z" fill="#FFF9C4" stroke="#FBC02D" stroke-width="6"/>
+<path d="M170,96 Q200,86 230,96" stroke="#FBC02D" stroke-width="6" fill="none" stroke-linecap="round"/></g><circle cx="292" cy="292" r="86" fill="#43A047" stroke="#fff" stroke-width="12"/><path d="M246,295 L280,329 L341,260" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>

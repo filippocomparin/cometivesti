@@ -3,6 +3,27 @@
 #  Dalle 18:00 in poi guarda già il giorno dopo (comodo per preparare
 #  i vestiti la sera).
 # =====================================================================
+
+# Giorni in cui portare lenzuola e libro: un interruttore per giorno,
+# si cambiano dalla vista "Carte" della dashboard (anche più giorni).
+# Nessun "initial": le scelte sopravvivono ai riavvii di HA.
+# Nomi: input_boolean.giorni_<cosa>_<lun|mar|mer|gio|ven|sab|dom>
+input_boolean:
+  giorni_lenzuola_lun: { name: Lenzuola lunedì, icon: mdi:bed }
+  giorni_lenzuola_mar: { name: Lenzuola martedì, icon: mdi:bed }
+  giorni_lenzuola_mer: { name: Lenzuola mercoledì, icon: mdi:bed }
+  giorni_lenzuola_gio: { name: Lenzuola giovedì, icon: mdi:bed }
+  giorni_lenzuola_ven: { name: Lenzuola venerdì, icon: mdi:bed }
+  giorni_lenzuola_sab: { name: Lenzuola sabato, icon: mdi:bed }
+  giorni_lenzuola_dom: { name: Lenzuola domenica, icon: mdi:bed }
+  giorni_libro_lun: { name: Libro lunedì, icon: mdi:book-open-variant }
+  giorni_libro_mar: { name: Libro martedì, icon: mdi:book-open-variant }
+  giorni_libro_mer: { name: Libro mercoledì, icon: mdi:book-open-variant }
+  giorni_libro_gio: { name: Libro giovedì, icon: mdi:book-open-variant }
+  giorni_libro_ven: { name: Libro venerdì, icon: mdi:book-open-variant }
+  giorni_libro_sab: { name: Libro sabato, icon: mdi:book-open-variant }
+  giorni_libro_dom: { name: Libro domenica, icon: mdi:book-open-variant }
+
 template:
   - triggers:
       - trigger: homeassistant
@@ -11,6 +32,23 @@ template:
         event_type: event_template_reloaded
       - trigger: time_pattern
         minutes: "/30"
+      # ricalcola subito quando si cambiano i giorni dalla vista "Carte"
+      - trigger: state
+        entity_id:
+          - input_boolean.giorni_lenzuola_lun
+          - input_boolean.giorni_lenzuola_mar
+          - input_boolean.giorni_lenzuola_mer
+          - input_boolean.giorni_lenzuola_gio
+          - input_boolean.giorni_lenzuola_ven
+          - input_boolean.giorni_lenzuola_sab
+          - input_boolean.giorni_lenzuola_dom
+          - input_boolean.giorni_libro_lun
+          - input_boolean.giorni_libro_mar
+          - input_boolean.giorni_libro_mer
+          - input_boolean.giorni_libro_gio
+          - input_boolean.giorni_libro_ven
+          - input_boolean.giorni_libro_sab
+          - input_boolean.giorni_libro_dom
     actions:
       - variables:
           # ⚙️ CONFIGURAZIONE ------------------------------------------
@@ -22,8 +60,9 @@ template:
           soglia_pioggia: 50    # % di probabilità oltre cui serve l'ombrello
           ora_inizio: "07:00"   # fascia oraria in cui è fuori casa
           ora_fine: "18:00"     # dopo quest'ora mostra il giorno dopo
-          giorno_lenzuola: 1    # giorno della settimana (1=lunedì … 7=domenica)
-          giorno_libro: 2       # giorno della settimana (1=lunedì … 7=domenica)
+                                # ⚠️ se lo cambi, cambia anche l'orario
+                                #    dell'automazione in pecs_checklist.yaml
+          # (i giorni di lenzuola e libro si scelgono dalla vista "Carte")
           # -------------------------------------------------------------
       - action: weather.get_forecasts
         target:
@@ -63,8 +102,9 @@ template:
           sole_forte: "{{ livello == 'caldo' and ore_sole >= (ore | count) / 2 }}"
           # giorno della settimana a cui si riferisce la selezione (oggi o domani)
           giorno_sett: "{{ (now() + timedelta(days=1 if giorno == 'domani' else 0)).isoweekday() }}"
-          lenzuola: "{{ giorno_sett | int == giorno_lenzuola }}"
-          libro: "{{ giorno_sett | int == giorno_libro }}"
+          sigla_giorno: "{{ ['lun','mar','mer','gio','ven','sab','dom'][giorno_sett | int - 1] }}"
+          lenzuola: "{{ is_state('input_boolean.giorni_lenzuola_' ~ sigla_giorno, 'on') }}"
+          libro: "{{ is_state('input_boolean.giorni_libro_' ~ sigla_giorno, 'on') }}"
 
     sensor:
       - name: Vestiti livello

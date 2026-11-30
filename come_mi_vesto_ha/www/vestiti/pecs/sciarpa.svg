@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><rect x="10" y="10" width="380" height="380" rx="40" fill="#FFFDF7" stroke="#90CAF9" stroke-width="10"/>
+<path d="M100,110 Q200,190 300,110" stroke="#FFB300" stroke-width="56" fill="none" stroke-linecap="round"/>
+<g transform="rotate(7 252 150)">
+ <rect x="226" y="150" width="54" height="180" rx="14" fill="#FFA000"/>
+ <line x1="226" y1="230" x2="280" y2="230" stroke="#FF7043" stroke-width="10"/>
+ <line x1="238" y1="330" x2="238" y2="352" stroke="#FFA000" stroke-width="6" stroke-linecap="round"/>
+ <line x1="253" y1="330" x2="253" y2="352" stroke="#FFA000" stroke-width="6" stroke-linecap="round"/>
+ <line x1="268" y1="330" x2="268" y2="352" stroke="#FFA000" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g transform="rotate(-6 197 150)">
+ <rect x="170" y="150" width="54" height="196" rx="14" fill="#FFB300"/>
+ <line x1="170" y1="230" x2="224" y2="230" stroke="#FF7043" stroke-width="10"/>
+ <line x1="170" y1="270" x2="224" y2="270" stroke="#FF7043" stroke-width="10"/>
+ <line x1="182" y1="346" x2="182" y2="368" stroke="#FFB300" stroke-width="6" stroke-linecap="round"/>
+ <line x1="197" y1="346" x2="197" y2="368" stroke="#FFB300" stroke-width="6" stroke-linecap="round"/>
+ <line x1="212" y1="346" x2="212" y2="368" stroke="#FFB300" stroke-width="6" stroke-linecap="round"/>
+</g>
+<circle cx="205" cy="150" r="36" fill="#FFB300"/>
+<path d="M175,150 Q205,170 235,150" stroke="#FF7043" stroke-width="6" fill="none"/></svg>
