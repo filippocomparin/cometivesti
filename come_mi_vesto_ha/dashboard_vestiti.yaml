@@ -482,10 +482,23 @@ views:
                 entity: binary_sensor.pecs_tutto_fatto
                 state: "on"
           # ⚠️ COPIA DI vista vestiti (Come mi vesto?): tenere allineate le due weather-forecast
+          # previsioni della fonte scelta nella vista "Carte" (una card per fonte)
+          - type: weather-forecast
+            entity: weather.ilmeteo_site_1
+            forecast_type: hourly
+            show_current: false
+            visibility:
+              - condition: state
+                entity: input_select.vestiti_fonte_meteo
+                state: "iLMeteo.it"
           - type: weather-forecast
             entity: weather.forecast_casa
             forecast_type: hourly
             show_current: false
+            visibility:
+              - condition: state
+                entity: input_select.vestiti_fonte_meteo
+                state: "Met.no"
 
   - title: Come mi vesto?
     path: vestiti
@@ -647,10 +660,23 @@ views:
                       width: 100%
                       pointer-events: none
           # ⚠️ COPIA DI vista plancia: tenere allineate le due weather-forecast
+          # previsioni della fonte scelta nella vista "Carte" (una card per fonte)
+          - type: weather-forecast
+            entity: weather.ilmeteo_site_1
+            forecast_type: hourly
+            show_current: false
+            visibility:
+              - condition: state
+                entity: input_select.vestiti_fonte_meteo
+                state: "iLMeteo.it"
           - type: weather-forecast
             entity: weather.forecast_casa
             forecast_type: hourly
             show_current: false
+            visibility:
+              - condition: state
+                entity: input_select.vestiti_fonte_meteo
+                state: "Met.no"
 
   # Impostazioni per l'adulto: quali carte PECS usare.
   - title: Carte
@@ -661,6 +687,13 @@ views:
     sections:
       - type: grid
         cards:
+          # Da dove arrivano le previsioni usate per vestire la bimba
+          - type: entities
+            title: "🌦️ Meteo"
+            show_header_toggle: false
+            entities:
+              - entity: input_select.vestiti_fonte_meteo
+                name: Fonte delle previsioni
           - type: entities
             title: Carte da nascondere nella plancia
             state_color: true

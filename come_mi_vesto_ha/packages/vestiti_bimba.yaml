@@ -24,6 +24,17 @@ input_boolean:
   giorni_libro_sab: { name: Libro sabato, icon: mdi:book-open-variant }
   giorni_libro_dom: { name: Libro domenica, icon: mdi:book-open-variant }
 
+# Fonte delle previsioni, si sceglie dalla vista "Carte" della dashboard.
+# Per aggiungere una fonte: una voce qui E la sua entità in "fonti" più sotto
+# (e, se si vuole vederne le previsioni, una card nella dashboard).
+input_select:
+  vestiti_fonte_meteo:
+    name: Fonte meteo
+    icon: mdi:weather-partly-cloudy
+    options:
+      - iLMeteo.it
+      - Met.no
+
 template:
   - triggers:
       - trigger: homeassistant
@@ -49,10 +60,15 @@ template:
           - input_boolean.giorni_libro_ven
           - input_boolean.giorni_libro_sab
           - input_boolean.giorni_libro_dom
+          - input_select.vestiti_fonte_meteo
     actions:
       - variables:
           # ⚙️ CONFIGURAZIONE ------------------------------------------
-          meteo: weather.forecast_casa   # ← la TUA entità meteo
+          # voce di input_select.vestiti_fonte_meteo → entità meteo
+          fonti:
+            iLMeteo.it: weather.ilmeteo_site_1   # Azzano Decimo, previsioni ogni 3 ore
+            Met.no: weather.forecast_casa        # previsioni ogni ora
+          meteo: "{{ fonti.get(states('input_select.vestiti_fonte_meteo'), 'weather.ilmeteo_site_1') }}"
           soglia_gelo: 5        # min sotto 5°  → piumino + guanti
           soglia_freddo: 12     # min sotto 12° → giubbotto, cappello, sciarpa
           soglia_fresco: 18     # min sotto 18° → giacca leggera
@@ -118,6 +134,7 @@ template:
           t_min: "{{ t_min }}"
           t_max: "{{ t_max }}"
           prob_pioggia: "{{ prob_pioggia }}"
+          fonte: "{{ meteo }}"
           titolo: >-
             {{ {'gelo':'Brrr, che gelo! 🥶','freddo':'Fa freddo! ❄️','fresco':'Fa freschino 🍃',
                 'mite':'Si sta bene 🙂','caldo':'Fa caldo! ☀️'}[livello] }}
