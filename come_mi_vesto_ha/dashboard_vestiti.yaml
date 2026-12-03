@@ -311,31 +311,6 @@ views:
                 entity: input_boolean.pecs_nascondi_giacca
                 state: "off"
           - type: picture-entity
-            entity: input_boolean.pecs_cappello_lana
-            image: /local/vestiti/pecs/cappello_lana.svg
-            state_image:
-              "off": /local/vestiti/pecs/cappello_lana.svg
-              "on": /local/vestiti/pecs/cappello_lana_fatto.svg
-            show_name: false
-            show_state: false
-            tap_action:
-              action: toggle
-            hold_action:
-              action: none
-            double_tap_action:
-              action: none
-            grid_options:
-              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
-            visibility:
-              - condition: state
-                entity: sensor.vestiti_livello
-                state:
-                  - gelo
-                  - freddo
-              - condition: state
-                entity: input_boolean.pecs_nascondi_cappello_lana
-                state: "off"
-          - type: picture-entity
             entity: input_boolean.pecs_sciarpa
             image: /local/vestiti/pecs/sciarpa.svg
             state_image:
@@ -361,11 +336,11 @@ views:
                 entity: input_boolean.pecs_nascondi_sciarpa
                 state: "off"
           - type: picture-entity
-            entity: input_boolean.pecs_guanti
-            image: /local/vestiti/pecs/guanti.svg
+            entity: input_boolean.pecs_cappello_lana
+            image: /local/vestiti/pecs/cappello_lana.svg
             state_image:
-              "off": /local/vestiti/pecs/guanti.svg
-              "on": /local/vestiti/pecs/guanti_fatto.svg
+              "off": /local/vestiti/pecs/cappello_lana.svg
+              "on": /local/vestiti/pecs/cappello_lana_fatto.svg
             show_name: false
             show_state: false
             tap_action:
@@ -379,9 +354,11 @@ views:
             visibility:
               - condition: state
                 entity: sensor.vestiti_livello
-                state: "gelo"
+                state:
+                  - gelo
+                  - freddo
               - condition: state
-                entity: input_boolean.pecs_nascondi_guanti
+                entity: input_boolean.pecs_nascondi_cappello_lana
                 state: "off"
           - type: picture-entity
             entity: input_boolean.pecs_cappellino_sole
@@ -430,6 +407,29 @@ views:
                 entity: input_boolean.pecs_nascondi_occhiali_sole
                 state: "off"
           - type: picture-entity
+            entity: input_boolean.pecs_guanti
+            image: /local/vestiti/pecs/guanti.svg
+            state_image:
+              "off": /local/vestiti/pecs/guanti.svg
+              "on": /local/vestiti/pecs/guanti_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
+            visibility:
+              - condition: state
+                entity: sensor.vestiti_livello
+                state: "gelo"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_guanti
+                state: "off"
+          - type: picture-entity
             entity: input_boolean.pecs_ombrello
             image: /local/vestiti/pecs/ombrello.svg
             state_image:
@@ -473,29 +473,6 @@ views:
                 entity: input_boolean.pecs_nascondi_borraccia
                 state: "off"
           - type: picture-entity
-            entity: input_boolean.pecs_lenzuola
-            image: /local/vestiti/pecs/lenzuola.svg
-            state_image:
-              "off": /local/vestiti/pecs/lenzuola.svg
-              "on": /local/vestiti/pecs/lenzuola_fatto.svg
-            show_name: false
-            show_state: false
-            tap_action:
-              action: toggle
-            hold_action:
-              action: none
-            double_tap_action:
-              action: none
-            grid_options:
-              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
-            visibility:
-              - condition: state
-                entity: binary_sensor.vestiti_lenzuola
-                state: "on"
-              - condition: state
-                entity: input_boolean.pecs_nascondi_lenzuola
-                state: "off"
-          - type: picture-entity
             entity: input_boolean.pecs_libro
             image: /local/vestiti/pecs/libro.svg
             state_image:
@@ -517,6 +494,29 @@ views:
                 state: "on"
               - condition: state
                 entity: input_boolean.pecs_nascondi_libro
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_lenzuola
+            image: /local/vestiti/pecs/lenzuola.svg
+            state_image:
+              "off": /local/vestiti/pecs/lenzuola.svg
+              "on": /local/vestiti/pecs/lenzuola_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
+            visibility:
+              - condition: state
+                entity: binary_sensor.vestiti_lenzuola
+                state: "on"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_lenzuola
                 state: "off"
           - type: picture
             image: /local/vestiti/pecs/premio.svg
@@ -753,15 +753,15 @@ views:
               - input_boolean.pecs_nascondi_stivali
               - input_boolean.pecs_nascondi_giubbotto
               - input_boolean.pecs_nascondi_giacca
-              - input_boolean.pecs_nascondi_cappello_lana
               - input_boolean.pecs_nascondi_sciarpa
-              - input_boolean.pecs_nascondi_guanti
+              - input_boolean.pecs_nascondi_cappello_lana
               - input_boolean.pecs_nascondi_cappellino_sole
               - input_boolean.pecs_nascondi_occhiali_sole
+              - input_boolean.pecs_nascondi_guanti
               - input_boolean.pecs_nascondi_ombrello
               - input_boolean.pecs_nascondi_borraccia
-              - input_boolean.pecs_nascondi_lenzuola
               - input_boolean.pecs_nascondi_libro
+              - input_boolean.pecs_nascondi_lenzuola
           # Giorni in cui compaiono lenzuola e libro (carta PECS, disegno e
           # messaggio). Si possono accendere anche più giorni.
           - type: entities

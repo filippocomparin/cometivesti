@@ -11,6 +11,11 @@
 #  4. Incolla dashboard_vestiti.yaml nell'editor testuale della dashboard
 #  5. Sul tablet apri  /<indirizzo-dashboard>/plancia
 #
+#  Ordine delle carte (= ordine della tabella, della Plancia e delle liste
+#  qui sotto): calzini, scarpe/stivali, giubbotto/giacca, sciarpa,
+#  cappello di lana, cappellino e occhiali da sole, guanti, ombrello,
+#  borraccia, libro, lenzuola.
+#
 #  Le carte compaiono in base al meteo calcolato da vestiti_bimba.yaml.
 #  Le stesse regole sono scritte due volte (qui e nella dashboard, perché
 #  le condizioni "visibility" delle card non accettano template):
@@ -22,11 +27,11 @@
 #    stivali, ombrello          | binary_sensor.vestiti_pioggia = on
 #    giubbotto                  | sensor.vestiti_livello in [gelo, freddo]
 #    giacca                     | sensor.vestiti_livello = fresco
-#    cappello_lana, sciarpa     | sensor.vestiti_livello in [gelo, freddo]
-#    guanti                     | sensor.vestiti_livello = gelo
+#    sciarpa, cappello_lana     | sensor.vestiti_livello in [gelo, freddo]
 #    cappellino_sole, occhiali  | binary_sensor.vestiti_sole_forte = on
-#    lenzuola                   | binary_sensor.vestiti_lenzuola = on
+#    guanti                     | sensor.vestiti_livello = gelo
 #    libro                      | binary_sensor.vestiti_libro = on
+#    lenzuola                   | binary_sensor.vestiti_lenzuola = on
 #    (i giorni di lenzuola e libro si scelgono dalla vista "Carte":
 #     input_boolean.giorni_<lenzuola|libro>_<lun…dom> in vestiti_bimba.yaml)
 #
@@ -55,33 +60,33 @@ input_boolean:
   pecs_giacca:
     name: PECS giacca
     icon: mdi:tshirt-crew
-  pecs_cappello_lana:
-    name: PECS cappello di lana
-    icon: mdi:hat-fedora
   pecs_sciarpa:
     name: PECS sciarpa
     icon: mdi:snowflake
-  pecs_guanti:
-    name: PECS guanti
-    icon: mdi:hand-back-right
+  pecs_cappello_lana:
+    name: PECS cappello di lana
+    icon: mdi:hat-fedora
   pecs_cappellino_sole:
     name: PECS cappellino da sole
     icon: mdi:white-balance-sunny
   pecs_occhiali_sole:
     name: PECS occhiali da sole
     icon: mdi:sunglasses
+  pecs_guanti:
+    name: PECS guanti
+    icon: mdi:hand-back-right
   pecs_ombrello:
     name: PECS ombrello
     icon: mdi:umbrella
   pecs_borraccia:
     name: PECS borraccia
     icon: mdi:bottle-soda-classic
-  pecs_lenzuola:
-    name: PECS lenzuola
-    icon: mdi:bed
   pecs_libro:
     name: PECS libro
     icon: mdi:book-open-variant
+  pecs_lenzuola:
+    name: PECS lenzuola
+    icon: mdi:bed
 
   # Carte che l'adulto non vuole usare: on = carta nascosta (vista "Carte").
   # Logica al negativo: un input_boolean nuovo parte da off = carta visibile.
@@ -101,14 +106,11 @@ input_boolean:
   pecs_nascondi_giacca:
     name: Nascondi carta giacca
     icon: mdi:eye-off
-  pecs_nascondi_cappello_lana:
-    name: Nascondi carta cappello di lana
-    icon: mdi:eye-off
   pecs_nascondi_sciarpa:
     name: Nascondi carta sciarpa
     icon: mdi:eye-off
-  pecs_nascondi_guanti:
-    name: Nascondi carta guanti
+  pecs_nascondi_cappello_lana:
+    name: Nascondi carta cappello di lana
     icon: mdi:eye-off
   pecs_nascondi_cappellino_sole:
     name: Nascondi carta cappellino da sole
@@ -116,17 +118,20 @@ input_boolean:
   pecs_nascondi_occhiali_sole:
     name: Nascondi carta occhiali da sole
     icon: mdi:eye-off
+  pecs_nascondi_guanti:
+    name: Nascondi carta guanti
+    icon: mdi:eye-off
   pecs_nascondi_ombrello:
     name: Nascondi carta ombrello
     icon: mdi:eye-off
   pecs_nascondi_borraccia:
     name: Nascondi carta borraccia
     icon: mdi:eye-off
-  pecs_nascondi_lenzuola:
-    name: Nascondi carta lenzuola
-    icon: mdi:eye-off
   pecs_nascondi_libro:
     name: Nascondi carta libro
+    icon: mdi:eye-off
+  pecs_nascondi_lenzuola:
+    name: Nascondi carta lenzuola
     icon: mdi:eye-off
 
 template:
@@ -144,13 +149,13 @@ template:
               + (['stivali'] if piove else ['scarpe'])
               + (['giubbotto'] if liv in ['gelo', 'freddo'] else [])
               + (['giacca'] if liv == 'fresco' else [])
-              + (['cappello_lana', 'sciarpa'] if liv in ['gelo', 'freddo'] else [])
-              + (['guanti'] if liv == 'gelo' else [])
+              + (['sciarpa', 'cappello_lana'] if liv in ['gelo', 'freddo'] else [])
               + (['cappellino_sole', 'occhiali_sole'] if sole else [])
+              + (['guanti'] if liv == 'gelo' else [])
               + (['ombrello'] if piove else [])
               + ['borraccia']
-              + (['lenzuola'] if is_state('binary_sensor.vestiti_lenzuola', 'on') else [])
-              + (['libro'] if is_state('binary_sensor.vestiti_libro', 'on') else []) -%}
+              + (['libro'] if is_state('binary_sensor.vestiti_libro', 'on') else [])
+              + (['lenzuola'] if is_state('binary_sensor.vestiti_lenzuola', 'on') else []) -%}
           {%- set ns = namespace(carte=[]) -%}
           {%- for c in meteo if not is_state('input_boolean.pecs_nascondi_' ~ c, 'on') -%}
             {%- set ns.carte = ns.carte + [c] -%}
@@ -169,13 +174,13 @@ template:
                 + (['stivali'] if piove else ['scarpe'])
                 + (['giubbotto'] if liv in ['gelo', 'freddo'] else [])
                 + (['giacca'] if liv == 'fresco' else [])
-                + (['cappello_lana', 'sciarpa'] if liv in ['gelo', 'freddo'] else [])
-                + (['guanti'] if liv == 'gelo' else [])
+                + (['sciarpa', 'cappello_lana'] if liv in ['gelo', 'freddo'] else [])
                 + (['cappellino_sole', 'occhiali_sole'] if sole else [])
+                + (['guanti'] if liv == 'gelo' else [])
                 + (['ombrello'] if piove else [])
                 + ['borraccia']
-                + (['lenzuola'] if is_state('binary_sensor.vestiti_lenzuola', 'on') else [])
-                + (['libro'] if is_state('binary_sensor.vestiti_libro', 'on') else []) -%}
+                + (['libro'] if is_state('binary_sensor.vestiti_libro', 'on') else [])
+                + (['lenzuola'] if is_state('binary_sensor.vestiti_lenzuola', 'on') else []) -%}
             {%- set ns = namespace(carte=[]) -%}
             {%- for c in meteo if not is_state('input_boolean.pecs_nascondi_' ~ c, 'on') -%}
               {%- set ns.carte = ns.carte + [c] -%}
