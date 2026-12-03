@@ -4,7 +4,7 @@
 #  INSTALLAZIONE (si copia il CONTENUTO di come_mi_vesto_ha, non la cartella)
 #  1. Copia questo file in /config/packages/ (accanto a vestiti_bimba.yaml)
 #  2. Copia la cartella www/vestiti/pecs/ dentro /config/www/vestiti/
-#     → deve esistere /config/www/vestiti/pecs/calzini.svg (25 file .svg)
+#     → deve esistere /config/www/vestiti/pecs/calzini.svg (29 file .svg)
 #  3. Impostazioni → Sistema → Riavvia → "Controlla configurazione",
 #     poi riavvia Home Assistant (la prima volta serve un riavvio vero:
 #     il package aggiunge input_boolean nuovi)
@@ -20,6 +20,8 @@
 #    calzini, borraccia         | sempre
 #    scarpe                     | binary_sensor.vestiti_pioggia = off
 #    stivali, ombrello          | binary_sensor.vestiti_pioggia = on
+#    giubbotto                  | sensor.vestiti_livello in [gelo, freddo]
+#    giacca                     | sensor.vestiti_livello = fresco
 #    cappello_lana, sciarpa     | sensor.vestiti_livello in [gelo, freddo]
 #    guanti                     | sensor.vestiti_livello = gelo
 #    cappellino_sole, occhiali  | binary_sensor.vestiti_sole_forte = on
@@ -47,6 +49,12 @@ input_boolean:
   pecs_stivali:
     name: PECS stivali
     icon: mdi:weather-pouring
+  pecs_giubbotto:
+    name: PECS giubbotto
+    icon: mdi:coat-rack
+  pecs_giacca:
+    name: PECS giacca
+    icon: mdi:tshirt-crew
   pecs_cappello_lana:
     name: PECS cappello di lana
     icon: mdi:hat-fedora
@@ -86,6 +94,12 @@ input_boolean:
     icon: mdi:eye-off
   pecs_nascondi_stivali:
     name: Nascondi carta stivali
+    icon: mdi:eye-off
+  pecs_nascondi_giubbotto:
+    name: Nascondi carta giubbotto
+    icon: mdi:eye-off
+  pecs_nascondi_giacca:
+    name: Nascondi carta giacca
     icon: mdi:eye-off
   pecs_nascondi_cappello_lana:
     name: Nascondi carta cappello di lana
@@ -128,6 +142,8 @@ template:
           {%- set sole = is_state('binary_sensor.vestiti_sole_forte', 'on') -%}
           {%- set meteo = ['calzini']
               + (['stivali'] if piove else ['scarpe'])
+              + (['giubbotto'] if liv in ['gelo', 'freddo'] else [])
+              + (['giacca'] if liv == 'fresco' else [])
               + (['cappello_lana', 'sciarpa'] if liv in ['gelo', 'freddo'] else [])
               + (['guanti'] if liv == 'gelo' else [])
               + (['cappellino_sole', 'occhiali_sole'] if sole else [])
@@ -151,6 +167,8 @@ template:
             {%- set sole = is_state('binary_sensor.vestiti_sole_forte', 'on') -%}
             {%- set meteo = ['calzini']
                 + (['stivali'] if piove else ['scarpe'])
+                + (['giubbotto'] if liv in ['gelo', 'freddo'] else [])
+                + (['giacca'] if liv == 'fresco' else [])
                 + (['cappello_lana', 'sciarpa'] if liv in ['gelo', 'freddo'] else [])
                 + (['guanti'] if liv == 'gelo' else [])
                 + (['cappellino_sole', 'occhiali_sole'] if sole else [])
@@ -180,6 +198,8 @@ automation:
             - input_boolean.pecs_calzini
             - input_boolean.pecs_scarpe
             - input_boolean.pecs_stivali
+            - input_boolean.pecs_giubbotto
+            - input_boolean.pecs_giacca
             - input_boolean.pecs_cappello_lana
             - input_boolean.pecs_sciarpa
             - input_boolean.pecs_guanti

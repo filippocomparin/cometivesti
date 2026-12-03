@@ -210,7 +210,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: input_boolean.pecs_nascondi_calzini
@@ -230,7 +230,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: binary_sensor.vestiti_pioggia
@@ -253,13 +253,62 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: binary_sensor.vestiti_pioggia
                 state: "on"
               - condition: state
                 entity: input_boolean.pecs_nascondi_stivali
+                state: "off"
+          # capo principale: giubbotto con gelo/freddo, giacca con fresco
+          - type: picture-entity
+            entity: input_boolean.pecs_giubbotto
+            image: /local/vestiti/pecs/giubbotto.svg
+            state_image:
+              "off": /local/vestiti/pecs/giubbotto.svg
+              "on": /local/vestiti/pecs/giubbotto_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
+            visibility:
+              - condition: state
+                entity: sensor.vestiti_livello
+                state:
+                  - gelo
+                  - freddo
+              - condition: state
+                entity: input_boolean.pecs_nascondi_giubbotto
+                state: "off"
+          - type: picture-entity
+            entity: input_boolean.pecs_giacca
+            image: /local/vestiti/pecs/giacca.svg
+            state_image:
+              "off": /local/vestiti/pecs/giacca.svg
+              "on": /local/vestiti/pecs/giacca_fatto.svg
+            show_name: false
+            show_state: false
+            tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
+            visibility:
+              - condition: state
+                entity: sensor.vestiti_livello
+                state: "fresco"
+              - condition: state
+                entity: input_boolean.pecs_nascondi_giacca
                 state: "off"
           - type: picture-entity
             entity: input_boolean.pecs_cappello_lana
@@ -276,7 +325,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: sensor.vestiti_livello
@@ -301,7 +350,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: sensor.vestiti_livello
@@ -326,7 +375,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: sensor.vestiti_livello
@@ -349,7 +398,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: binary_sensor.vestiti_sole_forte
@@ -372,7 +421,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: binary_sensor.vestiti_sole_forte
@@ -395,7 +444,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: binary_sensor.vestiti_pioggia
@@ -418,7 +467,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: input_boolean.pecs_nascondi_borraccia
@@ -438,7 +487,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: binary_sensor.vestiti_lenzuola
@@ -461,7 +510,7 @@ views:
             double_tap_action:
               action: none
             grid_options:
-              columns: 3  # 4 carte per riga: entrano anche su tablet piccoli
+              columns: 4  # 3 carte per riga, grandi e ben visibili (premio: full)
             visibility:
               - condition: state
                 entity: binary_sensor.vestiti_libro
@@ -702,6 +751,8 @@ views:
               - input_boolean.pecs_nascondi_calzini
               - input_boolean.pecs_nascondi_scarpe
               - input_boolean.pecs_nascondi_stivali
+              - input_boolean.pecs_nascondi_giubbotto
+              - input_boolean.pecs_nascondi_giacca
               - input_boolean.pecs_nascondi_cappello_lana
               - input_boolean.pecs_nascondi_sciarpa
               - input_boolean.pecs_nascondi_guanti

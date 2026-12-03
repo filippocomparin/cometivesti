@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><defs><filter id="grigio"><feColorMatrix type="saturate" values="0"/></filter></defs><g filter="url(#grigio)" opacity=".6"><rect x="10" y="10" width="380" height="380" rx="40" fill="#FFFDF7" stroke="#90CAF9" stroke-width="10"/>
+<path d="M150,80 Q200,58 250,80 L262,96 L138,96 Z" fill="#1E88E5"/>
+<line x1="138" y1="110" x2="92" y2="300" stroke="#42A5F5" stroke-width="52" stroke-linecap="round"/>
+<line x1="262" y1="110" x2="308" y2="300" stroke="#42A5F5" stroke-width="52" stroke-linecap="round"/>
+<path d="M120,96 Q200,74 280,96 L296,348 Q200,362 104,348 Z" fill="#42A5F5"/>
+<path d="M114,150 Q200,166 286,150" stroke="#1565C0" stroke-width="5" fill="none"/>
+<path d="M110,204 Q200,220 290,204" stroke="#1565C0" stroke-width="5" fill="none"/>
+<path d="M106,258 Q200,274 294,258" stroke="#1565C0" stroke-width="5" fill="none"/>
+<path d="M104,310 Q200,326 296,310" stroke="#1565C0" stroke-width="5" fill="none"/>
+<line x1="200" y1="88" x2="200" y2="356" stroke="#1565C0" stroke-width="5"/>
+<rect x="190" y="104" width="20" height="26" rx="5" fill="#B0BEC5"/>
+<line x1="104" y1="200" x2="80" y2="294" stroke="#1565C0" stroke-width="5" stroke-linecap="round"/>
+<line x1="296" y1="200" x2="320" y2="294" stroke="#1565C0" stroke-width="5" stroke-linecap="round"/>
+<rect x="64" y="292" width="54" height="22" rx="10" fill="#1565C0"/>
+<rect x="282" y="292" width="54" height="22" rx="10" fill="#1565C0"/></g><circle cx="292" cy="292" r="86" fill="#43A047" stroke="#fff" stroke-width="12"/><path d="M246,295 L280,329 L341,260" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>
