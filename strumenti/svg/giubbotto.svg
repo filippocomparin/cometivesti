@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><rect x="10" y="10" width="380" height="380" rx="40" fill="#FFFDF7" stroke="#90CAF9" stroke-width="10"/>
+<path d="M150,80 Q200,58 250,80 L262,96 L138,96 Z" fill="{{giubbotto.collo}}"/>
+<line x1="138" y1="110" x2="92" y2="300" stroke="{{giubbotto.base}}" stroke-width="52" stroke-linecap="round"/>
+<line x1="262" y1="110" x2="308" y2="300" stroke="{{giubbotto.base}}" stroke-width="52" stroke-linecap="round"/>
+<path d="M120,96 Q200,74 280,96 L296,348 Q200,362 104,348 Z" fill="{{giubbotto.base}}"/>
+<path d="M114,150 Q200,166 286,150" stroke="{{giubbotto.linee}}" stroke-width="5" fill="none"/>
+<path d="M110,204 Q200,220 290,204" stroke="{{giubbotto.linee}}" stroke-width="5" fill="none"/>
+<path d="M106,258 Q200,274 294,258" stroke="{{giubbotto.linee}}" stroke-width="5" fill="none"/>
+<path d="M104,310 Q200,326 296,310" stroke="{{giubbotto.linee}}" stroke-width="5" fill="none"/>
+<line x1="200" y1="88" x2="200" y2="356" stroke="{{giubbotto.linee}}" stroke-width="5"/>
+<rect x="190" y="104" width="20" height="26" rx="5" fill="#B0BEC5"/>
+<line x1="104" y1="200" x2="80" y2="294" stroke="{{giubbotto.linee}}" stroke-width="5" stroke-linecap="round"/>
+<line x1="296" y1="200" x2="320" y2="294" stroke="{{giubbotto.linee}}" stroke-width="5" stroke-linecap="round"/>
+<rect x="64" y="292" width="54" height="22" rx="10" fill="{{giubbotto.linee}}"/>
+<rect x="282" y="292" width="54" height="22" rx="10" fill="{{giubbotto.linee}}"/></svg>

@@ -81,7 +81,7 @@ views:
                           width: 100%
                           pointer-events: none
                   - type: image
-                    image: /local/vestiti/base.svg
+                    image: /local/vestiti/base.svg?v=b627db85
                     tap_action:
                       action: none
                     style:
@@ -93,9 +93,9 @@ views:
                     entity: sensor.vestiti_livello
                     image: /local/vestiti/mite.svg
                     state_image:
-                      gelo: /local/vestiti/gelo.svg
-                      freddo: /local/vestiti/freddo.svg
-                      fresco: /local/vestiti/fresco.svg
+                      gelo: /local/vestiti/gelo.svg?v=803b7460
+                      freddo: /local/vestiti/freddo.svg?v=77cd51ed
+                      fresco: /local/vestiti/fresco.svg?v=d4b98b9e
                       mite: /local/vestiti/mite.svg
                       caldo: /local/vestiti/caldo.svg
                     tap_action:
@@ -217,10 +217,10 @@ views:
                 state: "off"
           - type: picture-entity
             entity: input_boolean.pecs_scarpe
-            image: /local/vestiti/pecs/scarpe.svg
+            image: /local/vestiti/pecs/scarpe.svg?v=fd21031e
             state_image:
-              "off": /local/vestiti/pecs/scarpe.svg
-              "on": /local/vestiti/pecs/scarpe_fatto.svg
+              "off": /local/vestiti/pecs/scarpe.svg?v=fd21031e
+              "on": /local/vestiti/pecs/scarpe_fatto.svg?v=bc078252
             show_name: false
             show_state: false
             tap_action:
@@ -264,10 +264,10 @@ views:
           # capo principale: giubbotto con gelo/freddo, giacca con fresco
           - type: picture-entity
             entity: input_boolean.pecs_giubbotto
-            image: /local/vestiti/pecs/giubbotto.svg
+            image: /local/vestiti/pecs/giubbotto.svg?v=897e6c71
             state_image:
-              "off": /local/vestiti/pecs/giubbotto.svg
-              "on": /local/vestiti/pecs/giubbotto_fatto.svg
+              "off": /local/vestiti/pecs/giubbotto.svg?v=897e6c71
+              "on": /local/vestiti/pecs/giubbotto_fatto.svg?v=3ad114dc
             show_name: false
             show_state: false
             tap_action:
@@ -289,10 +289,10 @@ views:
                 state: "off"
           - type: picture-entity
             entity: input_boolean.pecs_giacca
-            image: /local/vestiti/pecs/giacca.svg
+            image: /local/vestiti/pecs/giacca.svg?v=e54208f0
             state_image:
-              "off": /local/vestiti/pecs/giacca.svg
-              "on": /local/vestiti/pecs/giacca_fatto.svg
+              "off": /local/vestiti/pecs/giacca.svg?v=e54208f0
+              "on": /local/vestiti/pecs/giacca_fatto.svg?v=c3a9b959
             show_name: false
             show_state: false
             tap_action:
@@ -312,10 +312,10 @@ views:
                 state: "off"
           - type: picture-entity
             entity: input_boolean.pecs_sciarpa
-            image: /local/vestiti/pecs/sciarpa.svg
+            image: /local/vestiti/pecs/sciarpa.svg?v=63334843
             state_image:
-              "off": /local/vestiti/pecs/sciarpa.svg
-              "on": /local/vestiti/pecs/sciarpa_fatto.svg
+              "off": /local/vestiti/pecs/sciarpa.svg?v=63334843
+              "on": /local/vestiti/pecs/sciarpa_fatto.svg?v=981c1948
             show_name: false
             show_state: false
             tap_action:
@@ -337,10 +337,10 @@ views:
                 state: "off"
           - type: picture-entity
             entity: input_boolean.pecs_cappello_lana
-            image: /local/vestiti/pecs/cappello_lana.svg
+            image: /local/vestiti/pecs/cappello_lana.svg?v=f2f9d7d4
             state_image:
-              "off": /local/vestiti/pecs/cappello_lana.svg
-              "on": /local/vestiti/pecs/cappello_lana_fatto.svg
+              "off": /local/vestiti/pecs/cappello_lana.svg?v=f2f9d7d4
+              "on": /local/vestiti/pecs/cappello_lana_fatto.svg?v=8128834b
             show_name: false
             show_state: false
             tap_action:
@@ -408,10 +408,10 @@ views:
                 state: "off"
           - type: picture-entity
             entity: input_boolean.pecs_guanti
-            image: /local/vestiti/pecs/guanti.svg
+            image: /local/vestiti/pecs/guanti.svg?v=fa486add
             state_image:
-              "off": /local/vestiti/pecs/guanti.svg
-              "on": /local/vestiti/pecs/guanti_fatto.svg
+              "off": /local/vestiti/pecs/guanti.svg?v=fa486add
+              "on": /local/vestiti/pecs/guanti_fatto.svg?v=6f33d482
             show_name: false
             show_state: false
             tap_action:
@@ -612,7 +612,7 @@ views:
                       width: 100%
                       pointer-events: none
               - type: image
-                image: /local/vestiti/base.svg
+                image: /local/vestiti/base.svg?v=b627db85
                 tap_action:
                   action: none
                 style:
@@ -624,9 +624,9 @@ views:
                 entity: sensor.vestiti_livello
                 image: /local/vestiti/mite.svg
                 state_image:
-                  gelo: /local/vestiti/gelo.svg
-                  freddo: /local/vestiti/freddo.svg
-                  fresco: /local/vestiti/fresco.svg
+                  gelo: /local/vestiti/gelo.svg?v=803b7460
+                  freddo: /local/vestiti/freddo.svg?v=77cd51ed
+                  fresco: /local/vestiti/fresco.svg?v=d4b98b9e
                   mite: /local/vestiti/mite.svg
                   caldo: /local/vestiti/caldo.svg
                 tap_action:

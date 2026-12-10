@@ -1,0 +1,63 @@
+# =====================================================================
+#  COLORI DEI CAPI - un solo posto per bimba e carte PECS
+#
+#  Ogni capo ha dei colori ("ruoli"), nel formato #RRGGBB. Lo stesso capo ha
+#  sempre gli stessi colori nel disegno della bimba e nella carta PECS.
+#
+#  GIUBBOTTO   base (corpo e maniche), linee (cuciture e polsini), collo
+#              bimba con "freddo", bimba con "gelo" (il piumino), carta
+#  GIACCA      base, linee, collo
+#              bimba con "fresco", carta
+#  CAPPELLO    base (la cupola), fascia (fascia e paraorecchie), pompon
+#              cappello di lana: bimba con "freddo" e "gelo", carta
+#  GUANTI      base, polsini
+#              bimba con "gelo", carta
+#  SCIARPA     base, scuro (la parte piegata), strisce
+#              bimba con "freddo" e "gelo", carta
+#  SCARPE      base (la scarpa davanti, e le scarpe della bimba),
+#              scuro (la scarpa dietro nella carta)
+#              scarpe della bimba (sempre, sotto ogni livello), stivaletti
+#              invernali con "gelo", carta scarpe
+#
+#  La versione "fatto" delle carte è sempre grigia con la spunta verde:
+#  i colori qui non la riguardano. Gli stivali da pioggia, il cappellino da
+#  sole, gli occhiali e gli altri elementi non sono configurabili.
+#
+#  COME SI CAMBIA UN COLORE
+#    1. modifica il valore qui sotto
+#    2. python strumenti/colori.py        (rigenera i disegni)
+#    3. pubblica su Home Assistant        (vedi strumenti/LEGGIMI.md)
+#
+#  I disegni in come_mi_vesto_ha/www/vestiti/ sono GENERATI da qui e dai
+#  modelli in strumenti/svg/: non modificarli a mano.
+# =====================================================================
+
+giubbotto:
+  base: "#EF5350"
+  linee: "#C62828"
+  collo: "#E53935"
+
+giacca:
+  base: "#66BB6A"
+  linee: "#2E7D32"
+  collo: "#43A047"
+
+# beige: base chiaro, parti scure più calde, pompon quasi bianco
+cappello:
+  base: "#D8C3A5"
+  fascia: "#BFA27A"
+  pompon: "#F3EAD9"
+
+guanti:
+  base: "#D8C3A5"
+  polsini: "#BFA27A"
+
+sciarpa:
+  base: "#D8C3A5"
+  scuro: "#BFA27A"
+  strisce: "#A0805A"
+
+# blu
+scarpe:
+  base: "#1E88E5"
+  scuro: "#1565C0"

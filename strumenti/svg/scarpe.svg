@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><rect x="10" y="10" width="380" height="380" rx="40" fill="#FFFDF7" stroke="#90CAF9" stroke-width="10"/><g transform="translate(110,200)">
+ <path d="M0,0 Q0,-70 50,-70 L100,-70 Q125,-30 180,-22 Q240,-14 240,30 L240,40 L0,40 Z" fill="{{scarpe.scuro}}"/>
+ <rect x="-6" y="34" width="252" height="24" rx="12" fill="#FAFAFA"/>
+ <line x1="98" y1="-58" x2="126" y2="-40" stroke="#FAFAFA" stroke-width="7" stroke-linecap="round"/>
+ <line x1="114" y1="-48" x2="140" y2="-32" stroke="#FAFAFA" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="40" cy="-30" r="12" fill="#FAFAFA" opacity=".6"/></g><g transform="translate(60,290)">
+ <path d="M0,0 Q0,-70 50,-70 L100,-70 Q125,-30 180,-22 Q240,-14 240,30 L240,40 L0,40 Z" fill="{{scarpe.base}}"/>
+ <rect x="-6" y="34" width="252" height="24" rx="12" fill="#FAFAFA"/>
+ <line x1="98" y1="-58" x2="126" y2="-40" stroke="#FAFAFA" stroke-width="7" stroke-linecap="round"/>
+ <line x1="114" y1="-48" x2="140" y2="-32" stroke="#FAFAFA" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="40" cy="-30" r="12" fill="#FAFAFA" opacity=".6"/></g></svg>

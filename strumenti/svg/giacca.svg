@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><rect x="10" y="10" width="380" height="380" rx="40" fill="#FFFDF7" stroke="#90CAF9" stroke-width="10"/>
+<line x1="140" y1="104" x2="96" y2="296" stroke="{{giacca.base}}" stroke-width="46" stroke-linecap="round"/>
+<line x1="260" y1="104" x2="304" y2="296" stroke="{{giacca.base}}" stroke-width="46" stroke-linecap="round"/>
+<path d="M126,90 Q200,70 274,90 L290,336 Q200,348 110,336 Z" fill="{{giacca.base}}"/>
+<path d="M160,76 L200,140 L240,76 L262,92 L200,162 L138,92 Z" fill="{{giacca.collo}}"/>
+<line x1="200" y1="160" x2="200" y2="342" stroke="{{giacca.linee}}" stroke-width="6"/>
+<circle cx="214" cy="196" r="7" fill="{{giacca.linee}}"/>
+<circle cx="214" cy="246" r="7" fill="{{giacca.linee}}"/>
+<circle cx="214" cy="296" r="7" fill="{{giacca.linee}}"/>
+<rect x="128" y="256" width="46" height="12" rx="6" fill="{{giacca.linee}}"/>
+<rect x="226" y="256" width="46" height="12" rx="6" fill="{{giacca.linee}}"/>
+<rect x="74" y="288" width="44" height="18" rx="8" fill="{{giacca.collo}}"/>
+<rect x="282" y="288" width="44" height="18" rx="8" fill="{{giacca.collo}}"/></svg>
