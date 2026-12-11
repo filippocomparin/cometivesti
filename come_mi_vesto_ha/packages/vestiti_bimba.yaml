@@ -61,6 +61,18 @@ template:
           - input_boolean.giorni_libro_sab
           - input_boolean.giorni_libro_dom
           - input_select.vestiti_fonte_meteo
+          # ricalcola subito quando si nasconde o si mostra una carta nominata nella frase
+          - input_boolean.pecs_nascondi_giubbotto
+          - input_boolean.pecs_nascondi_giacca
+          - input_boolean.pecs_nascondi_cappello_lana
+          - input_boolean.pecs_nascondi_sciarpa
+          - input_boolean.pecs_nascondi_guanti
+          - input_boolean.pecs_nascondi_stivali
+          - input_boolean.pecs_nascondi_ombrello
+          - input_boolean.pecs_nascondi_cappellino_sole
+          - input_boolean.pecs_nascondi_occhiali_sole
+          - input_boolean.pecs_nascondi_libro
+          - input_boolean.pecs_nascondi_lenzuola
     actions:
       - variables:
           # ⚙️ CONFIGURAZIONE ------------------------------------------
@@ -138,19 +150,31 @@ template:
           titolo: >-
             {{ {'gelo':'Brrr, che gelo! 🥶','freddo':'Fa freddo! ❄️','fresco':'Fa freschino 🍃',
                 'mite':'Si sta bene 🙂','caldo':'Fa caldo! ☀️'}[livello] }}
+          # Capi nominati dalla frase: [carta, testo]. Con la carta nascosta (vista "Carte")
+          # il capo non viene nominato; carta '' = nessuna carta, sempre nominato.
           messaggio: >-
             {%- set capi = {
-              'gelo':   'piumino, cappello di lana, sciarpa e guanti',
-              'freddo': 'giubbotto pesante, cappello e sciarpa',
-              'fresco': 'giacca leggera e pantaloni lunghi',
-              'mite':   'felpa e pantaloni lunghi',
-              'caldo':  'maglietta e pantaloncini' } -%}
-            Metti {{ capi[livello] }}
-            {%- if pioggia %}. Non dimenticare stivali e ombrello ☔{% endif %}
+              'gelo':   [['giubbotto', 'piumino'], ['cappello_lana', 'cappello di lana'], ['sciarpa', 'sciarpa'], ['guanti', 'guanti']],
+              'freddo': [['giubbotto', 'giubbotto pesante'], ['cappello_lana', 'cappello'], ['sciarpa', 'sciarpa']],
+              'fresco': [['giacca', 'giacca leggera'], ['', 'pantaloni lunghi']],
+              'mite':   [['', 'felpa'], ['', 'pantaloni lunghi']],
+              'caldo':  [['', 'maglietta'], ['', 'pantaloncini']] } -%}
+            {%- set ns = namespace(vestiti=[]) -%}
+            {%- for carta, testo in capi[livello] if carta == '' or not is_state('input_boolean.pecs_nascondi_' ~ carta, 'on') -%}
+              {%- set ns.vestiti = ns.vestiti + [testo] -%}
+            {%- endfor -%}
+            {%- set n = ns.vestiti | count -%}
+            {%- set elenco = 'i pantaloni lunghi' if n == 0 else (ns.vestiti[0] if n == 1 else ns.vestiti[:-1] | join(', ') ~ ' e ' ~ ns.vestiti[-1]) -%}
+            {%- set stivali = not is_state('input_boolean.pecs_nascondi_stivali', 'on') -%}
+            {%- set ombrello = not is_state('input_boolean.pecs_nascondi_ombrello', 'on') -%}
+            {%- set cappellino = not is_state('input_boolean.pecs_nascondi_cappellino_sole', 'on') -%}
+            {%- set occhiali = not is_state('input_boolean.pecs_nascondi_occhiali_sole', 'on') -%}
+            Metti {{ elenco }}
+            {%- if pioggia and (stivali or ombrello) %}. Non dimenticare {{ 'stivali e ombrello' if stivali and ombrello else ('gli stivali' if stivali else "l'ombrello") }} ☔{% endif %}
             {%- if neve %}. Nevica! ⛄{% endif %}
-            {%- if sole_forte %}. Cappellino e occhiali da sole 😎{% endif %}
-            {%- if lenzuola %}. Porta le lenzuola 🛏️{% endif %}
-            {%- if libro %}. Porta il libro 📚{% endif %}
+            {%- if sole_forte and (cappellino or occhiali) %}. {{ 'Cappellino e occhiali da sole' if cappellino and occhiali else ('Cappellino da sole' if cappellino else 'Occhiali da sole') }} 😎{% endif %}
+            {%- if lenzuola and not is_state('input_boolean.pecs_nascondi_lenzuola', 'on') %}. Porta le lenzuola 🛏️{% endif %}
+            {%- if libro and not is_state('input_boolean.pecs_nascondi_libro', 'on') %}. Porta il libro 📚{% endif %}
 
     binary_sensor:
       - name: Vestiti pioggia

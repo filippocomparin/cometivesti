@@ -27,7 +27,7 @@ views:
           - type: custom:plancia-adatta-card
             colonna_min: 260
             kiosk: true   # sul tablet apri una volta .../plancia?kiosk
-            # ⚠️ COPIA DI vista vestiti (Come mi vesto?): tenere allineate le due picture-elements
+            # strati della bimba: elenco unico &bimba_strati, usato anche nella vista "Come mi vesto?"
             # solo da 768 px in su (tablet): sui telefoni c'è la copia sotto
             visibility:
               - condition: screen
@@ -35,7 +35,7 @@ views:
             card: &bimba_plancia
                 type: picture-elements
                 image: /local/vestiti/sfondo.svg?v=2
-                elements:
+                elements: &bimba_strati
                   - type: conditional
                     conditions:
                       - entity: binary_sensor.vestiti_pioggia
@@ -81,7 +81,7 @@ views:
                           width: 100%
                           pointer-events: none
                   - type: image
-                    image: /local/vestiti/base.svg?v=b627db85
+                    image: /local/vestiti/base.svg?v=9ff0dbf8
                     tap_action:
                       action: none
                     style:
@@ -89,13 +89,27 @@ views:
                       left: 50%
                       width: 100%
                       pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: input_boolean.pecs_nascondi_scarpe
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/scarpe.svg?v=cb252e5e
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
                   - type: image
                     entity: sensor.vestiti_livello
                     image: /local/vestiti/mite.svg
                     state_image:
-                      gelo: /local/vestiti/gelo.svg?v=803b7460
-                      freddo: /local/vestiti/freddo.svg?v=77cd51ed
-                      fresco: /local/vestiti/fresco.svg?v=d4b98b9e
+                      gelo: /local/vestiti/capi/gelo_pantaloni.svg?v=4c7653de
+                      freddo: /local/vestiti/capi/freddo_pantaloni.svg?v=a34f513d
+                      fresco: /local/vestiti/capi/fresco_pantaloni.svg?v=9bea344b
                       mite: /local/vestiti/mite.svg
                       caldo: /local/vestiti/caldo.svg
                     tap_action:
@@ -109,8 +123,154 @@ views:
                       pointer-events: none
                   - type: conditional
                     conditions:
+                      - entity: sensor.vestiti_livello
+                        state: "gelo"
+                      - entity: input_boolean.pecs_nascondi_scarpe
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/gelo_stivaletti.svg?v=feb6c234
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.vestiti_livello
+                        state: "gelo"
+                      - entity: input_boolean.pecs_nascondi_giubbotto
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/gelo_piumino.svg?v=ed424816
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.vestiti_livello
+                        state: "gelo"
+                      - entity: input_boolean.pecs_nascondi_sciarpa
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/gelo_sciarpa.svg?v=60c63654
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.vestiti_livello
+                        state: "gelo"
+                      - entity: input_boolean.pecs_nascondi_cappello_lana
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/gelo_cappello.svg?v=49a82f78
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.vestiti_livello
+                        state: "gelo"
+                      - entity: input_boolean.pecs_nascondi_guanti
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/gelo_guanti.svg?v=16c2dfeb
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.vestiti_livello
+                        state: "freddo"
+                      - entity: input_boolean.pecs_nascondi_giubbotto
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/freddo_giubbotto.svg?v=e97f4555
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.vestiti_livello
+                        state: "freddo"
+                      - entity: input_boolean.pecs_nascondi_sciarpa
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/freddo_sciarpa.svg?v=60c63654
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.vestiti_livello
+                        state: "freddo"
+                      - entity: input_boolean.pecs_nascondi_cappello_lana
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/freddo_cappello.svg?v=fb9faac2
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.vestiti_livello
+                        state: "fresco"
+                      - entity: input_boolean.pecs_nascondi_giacca
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/fresco_giacca.svg?v=3aff2e1f
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
                       - entity: binary_sensor.vestiti_pioggia
                         state: "on"
+                      - entity: input_boolean.pecs_nascondi_stivali
+                        state: "off"
                     elements:
                       - type: image
                         image: /local/vestiti/stivali.svg
@@ -125,9 +285,27 @@ views:
                     conditions:
                       - entity: binary_sensor.vestiti_sole_forte
                         state: "on"
+                      - entity: input_boolean.pecs_nascondi_cappellino_sole
+                        state: "off"
                     elements:
                       - type: image
-                        image: /local/vestiti/estate.svg
+                        image: /local/vestiti/capi/cappellino.svg?v=8f6937f7
+                        tap_action:
+                          action: none
+                        style:
+                          top: 50%
+                          left: 50%
+                          width: 100%
+                          pointer-events: none
+                  - type: conditional
+                    conditions:
+                      - entity: binary_sensor.vestiti_sole_forte
+                        state: "on"
+                      - entity: input_boolean.pecs_nascondi_occhiali_sole
+                        state: "off"
+                    elements:
+                      - type: image
+                        image: /local/vestiti/capi/occhiali.svg?v=21a96b56
                         tap_action:
                           action: none
                         style:
@@ -139,6 +317,8 @@ views:
                     conditions:
                       - entity: binary_sensor.vestiti_pioggia
                         state: "on"
+                      - entity: input_boolean.pecs_nascondi_ombrello
+                        state: "off"
                     elements:
                       - type: image
                         image: /local/vestiti/ombrello.svg
@@ -153,6 +333,8 @@ views:
                     conditions:
                       - entity: binary_sensor.vestiti_lenzuola
                         state: "on"
+                      - entity: input_boolean.pecs_nascondi_lenzuola
+                        state: "off"
                     elements:
                       - type: image
                         image: /local/vestiti/lenzuola.svg
@@ -167,6 +349,8 @@ views:
                     conditions:
                       - entity: binary_sensor.vestiti_libro
                         state: "on"
+                      - entity: input_boolean.pecs_nascondi_libro
+                        state: "off"
                     elements:
                       - type: image
                         image: /local/vestiti/libro.svg
@@ -563,151 +747,10 @@ views:
               # {{ state_attr('sensor.vestiti_livello', 'titolo') }}
               ### Per {{ state_attr('sensor.vestiti_livello', 'giorno') }}: {{ state_attr('sensor.vestiti_livello', 'messaggio') }}
               🌡️ da {{ state_attr('sensor.vestiti_livello', 't_min') }}° a {{ state_attr('sensor.vestiti_livello', 't_max') }}° · ☔ pioggia {{ state_attr('sensor.vestiti_livello', 'prob_pioggia') }}%
-          # ⚠️ COPIA DI vista plancia: tenere allineate le due picture-elements
+          # stessi strati della Plancia (elenco unico &bimba_strati)
           - type: picture-elements
             image: /local/vestiti/sfondo.svg?v=2
-            elements:
-              - type: conditional
-                conditions:
-                  - entity: binary_sensor.vestiti_pioggia
-                    state: "off"
-                  - entity: binary_sensor.vestiti_neve
-                    state: "off"
-                elements:
-                  - type: image
-                    image: /local/vestiti/meteo_sole.svg
-                    tap_action:
-                      action: none
-                    style:
-                      top: 50%
-                      left: 50%
-                      width: 100%
-                      pointer-events: none
-              - type: conditional
-                conditions:
-                  - entity: binary_sensor.vestiti_pioggia
-                    state: "on"
-                elements:
-                  - type: image
-                    image: /local/vestiti/meteo_pioggia.svg
-                    tap_action:
-                      action: none
-                    style:
-                      top: 50%
-                      left: 50%
-                      width: 100%
-                      pointer-events: none
-              - type: conditional
-                conditions:
-                  - entity: binary_sensor.vestiti_neve
-                    state: "on"
-                elements:
-                  - type: image
-                    image: /local/vestiti/meteo_neve.svg
-                    tap_action:
-                      action: none
-                    style:
-                      top: 50%
-                      left: 50%
-                      width: 100%
-                      pointer-events: none
-              - type: image
-                image: /local/vestiti/base.svg?v=b627db85
-                tap_action:
-                  action: none
-                style:
-                  top: 50%
-                  left: 50%
-                  width: 100%
-                  pointer-events: none
-              - type: image
-                entity: sensor.vestiti_livello
-                image: /local/vestiti/mite.svg
-                state_image:
-                  gelo: /local/vestiti/gelo.svg?v=803b7460
-                  freddo: /local/vestiti/freddo.svg?v=77cd51ed
-                  fresco: /local/vestiti/fresco.svg?v=d4b98b9e
-                  mite: /local/vestiti/mite.svg
-                  caldo: /local/vestiti/caldo.svg
-                tap_action:
-                  action: none
-                hold_action:
-                  action: none
-                style:
-                  top: 50%
-                  left: 50%
-                  width: 100%
-                  pointer-events: none
-              - type: conditional
-                conditions:
-                  - entity: binary_sensor.vestiti_pioggia
-                    state: "on"
-                elements:
-                  - type: image
-                    image: /local/vestiti/stivali.svg
-                    tap_action:
-                      action: none
-                    style:
-                      top: 50%
-                      left: 50%
-                      width: 100%
-                      pointer-events: none
-              - type: conditional
-                conditions:
-                  - entity: binary_sensor.vestiti_sole_forte
-                    state: "on"
-                elements:
-                  - type: image
-                    image: /local/vestiti/estate.svg
-                    tap_action:
-                      action: none
-                    style:
-                      top: 50%
-                      left: 50%
-                      width: 100%
-                      pointer-events: none
-              - type: conditional
-                conditions:
-                  - entity: binary_sensor.vestiti_pioggia
-                    state: "on"
-                elements:
-                  - type: image
-                    image: /local/vestiti/ombrello.svg
-                    tap_action:
-                      action: none
-                    style:
-                      top: 50%
-                      left: 50%
-                      width: 100%
-                      pointer-events: none
-              - type: conditional
-                conditions:
-                  - entity: binary_sensor.vestiti_lenzuola
-                    state: "on"
-                elements:
-                  - type: image
-                    image: /local/vestiti/lenzuola.svg
-                    tap_action:
-                      action: none
-                    style:
-                      top: 50%
-                      left: 50%
-                      width: 100%
-                      pointer-events: none
-              - type: conditional
-                conditions:
-                  - entity: binary_sensor.vestiti_libro
-                    state: "on"
-                elements:
-                  - type: image
-                    image: /local/vestiti/libro.svg
-                    tap_action:
-                      action: none
-                    style:
-                      top: 50%
-                      left: 50%
-                      width: 100%
-                      pointer-events: none
+            elements: *bimba_strati
           # ⚠️ COPIA DI vista plancia: tenere allineate le due weather-forecast
           # previsioni della fonte scelta nella vista "Carte" (una card per fonte)
           - type: weather-forecast

@@ -31,9 +31,6 @@ COLORI = QUI / "colori.yaml"
 # modello -> disegno finale (percorso relativo a www/vestiti)
 DISEGNI = {
     "base": "base.svg",
-    "gelo": "gelo.svg",
-    "freddo": "freddo.svg",
-    "fresco": "fresco.svg",
     "giubbotto": "pecs/giubbotto.svg",
     "giacca": "pecs/giacca.svg",
     "cappello_lana": "pecs/cappello_lana.svg",
@@ -41,6 +38,21 @@ DISEGNI = {
     "sciarpa": "pecs/sciarpa.svg",
     "scarpe": "pecs/scarpe.svg",
 }
+
+# Strati della bimba: un disegno per capo, nell'ordine di sovrapposizione. In
+# dashboard ogni strato compare solo se il livello è quello giusto e la carta
+# del capo non è nascosta (i pantaloni sono sempre visibili).
+STRATI = {
+    "gelo": ["pantaloni", "stivaletti", "piumino", "sciarpa", "cappello", "guanti"],
+    "freddo": ["pantaloni", "giubbotto", "sciarpa", "cappello"],
+    "fresco": ["pantaloni", "giacca"],
+}
+for _livello, _capi in STRATI.items():
+    for _capo in _capi:
+        DISEGNI[f"capi/{_livello}_{_capo}"] = f"capi/{_livello}_{_capo}.svg"
+# strati non legati a un livello: sole forte (cappellino e occhiali) e scarpe
+for _nome in ("cappellino", "occhiali", "scarpe"):
+    DISEGNI[f"capi/{_nome}"] = f"capi/{_nome}.svg"
 # carta a colori -> sua versione "fatto"
 FATTO = {
     "pecs/giubbotto.svg": "pecs/giubbotto_fatto.svg",
@@ -111,7 +123,7 @@ def carta_fatta(carta):
 
 
 def genera(colori):
-    """Restituisce {percorso relativo a www/vestiti: contenuto} di tutti i 7 disegni."""
+    """Restituisce {percorso relativo a www/vestiti: contenuto} di tutti i disegni."""
     risultato = {}
     for nome, destinazione in DISEGNI.items():
         modello = (MODELLI / f"{nome}.svg").read_text(encoding="utf-8", newline="")
@@ -165,6 +177,7 @@ def main(argv):
         if attuale is None or normalizza(attuale) != normalizza(contenuto):
             diversi.append(relativo)
             if not solo_verifica:
+                file.parent.mkdir(parents=True, exist_ok=True)
                 file.write_text(contenuto, encoding="utf-8", newline="")
 
     nuova, indirizzi = aggiorna_dashboard(dashboard, disegni)
